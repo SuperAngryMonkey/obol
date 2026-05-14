@@ -1,0 +1,29 @@
+# cyranometer daemon config v0.2 — per-API-key cost meter
+# Copy to ~/.cyranometer/config.toml
+
+[device]
+ble_name_prefix = "cyranometer"
+push_interval_sec = 2
+
+[api]
+monthly_budget_usd = 20.0
+poll_interval_sec = 60          # usage_report is fast & cheap; 1-min cadence
+admin_key_keychain_service = "cyranometer-admin-key"
+
+# Map your full api_key_id to a friendly name shown on the device.
+# Discover the full IDs by running `cyranometerd --once` first — it prints
+# them. Then edit this file and restart. Names truncated to 15 chars.
+#
+# Known mapping based on usage_report observations May 2026:
+[api.key_names]
+"apikey_01BwebkqFd6JMwFeoKjLibA5" = "CyranoPi"
+"apikey_01MSqyJ1uv6JH7dnkQQ4sSVZ" = "Cyrano-Task"
+"apikey_01JhMjDHiEw6HS5wMd8uWpfn" = "Sentinel"
+# Fourth key: photosith — add the full ID after first --once run
+# "apikey_01XXXXXXX...XXXX" = "photosith"
+
+[ring]
+default_brightness = 32
+
+[logging]
+level = "INFO"

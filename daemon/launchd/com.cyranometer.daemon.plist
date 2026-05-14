@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN"
+                      "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.cyranometer.daemon</string>
+
+  <key>ProgramArguments</key>
+  <array>
+    <string>/Users/jamessmith/Projects/cyranometer/daemon/.venv/bin/cyranometerd</string>
+  </array>
+
+  <!-- No CYRANO_KEY needed; admin key comes from Keychain.
+       PATH is set so the daemon can find ccusage when launched by launchd. -->
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>PATH</key>
+    <string>/Users/jamessmith/.npm-global/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin</string>
+  </dict>
+
+  <key>RunAtLoad</key>
+  <true/>
+
+  <key>KeepAlive</key>
+  <true/>
+
+  <key>StandardOutPath</key>
+  <string>/Users/jamessmith/Library/Logs/cyranometer-daemon.log</string>
+  <key>StandardErrorPath</key>
+  <string>/Users/jamessmith/Library/Logs/cyranometer-daemon.log</string>
+
+  <key>ThrottleInterval</key>
+  <integer>10</integer>
+</dict>
+</plist>
