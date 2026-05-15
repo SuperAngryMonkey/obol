@@ -1,0 +1,61 @@
+# obol daemon config v1.0
+# Copy to ~/.obol/config.toml
+
+[device]
+ble_name_prefix = "obol"
+push_interval_sec = 2
+
+[api]
+monthly_budget_usd = 20.0
+poll_interval_sec = 60          # usage_report is fast & cheap
+admin_key_keychain_service = "obol-admin-key"
+
+# === API key labels ===
+#
+# Names come from THREE places, in priority order:
+#
+#   1. The [api.key_names] section below (manual override, highest priority)
+#   2. Anthropic Console (whatever you named the key when you created it)
+#   3. Last 6 chars of the api_key_id (fallback)
+#
+# Most of the time you don't need to add anything here. Create a key in
+# Console with a meaningful name, and it'll show up on the device with that
+# name automatically — refreshed every hour from Console.
+#
+# Only add lines below when:
+#   - You want a SHORTER label than the Console name (e.g. Console says
+#     "production-tailnet-monitoring-agent-v3", device has room for ~15 chars)
+#   - You want to relabel without renaming in Console
+#
+# Run `obold --once` to see the current full key IDs (the apikey_01...
+# strings).
+
+[api.key_names]
+# Example override:
+# "apikey_01XXXXXXXXXXXXXXXXXXXXXXXXX" = "short-name"
+
+[ring]
+default_brightness = 32
+
+# === Max subscription tracking ===
+#
+# Adds a 5th screen showing your Claude Max plan utilization (the same
+# 5-hour rolling window Claude.ai, Claude Desktop, and Claude Code all
+# share). Works by reading the OAuth token Claude Code writes to your
+# macOS Keychain (service: "Claude Code-credentials") and making a tiny
+# 1-Haiku-token ping to Anthropic to read back the rate-limit headers.
+#
+# Costs about $0.40/month at 5-minute polling. Trivial.
+#
+# Requires:
+#   - Claude Code CLI installed and logged in (`claude auth login`)
+#   - Active Claude Max subscription on the same account
+#
+# Set enabled = false if you don't have Claude Code or just don't want it.
+
+[max_subscription]
+enabled = true
+poll_interval_sec = 300        # 5 minutes; lower = more reactive but more pings
+
+[logging]
+level = "INFO"

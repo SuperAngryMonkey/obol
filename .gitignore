@@ -1,0 +1,37 @@
+# cyranometer .gitignore
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+
+# PlatformIO
+.pio/
+.pioenvs/
+.piolibdeps/
+.vscode/
+firmware/.pio/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Secrets — should never be committed
+.env
+.env.*
+config.toml
+!config.toml.example
+*.key
+*.pem
+
+# Build outputs
+*.bin
+*.elf
+*.map
+
+# Logs
+*.log

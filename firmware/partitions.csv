@@ -1,0 +1,10 @@
+# obol partition table for 16MB flash
+# Single app slot (no OTA — v1 flashes over USB), large LittleFS for assets
+# and NVS for bonding keys.
+
+# Name,   Type, SubType, Offset,  Size,     Flags
+nvs,      data, nvs,     0x9000,  0x6000,
+phy_init, data, phy,     0xf000,  0x1000,
+factory,  app,  factory, 0x10000, 0x400000,
+storage,  data, spiffs,  0x410000,0xBE0000,
+nvs_bond, data, nvs,     0xFF0000,0x10000,
