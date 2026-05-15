@@ -57,6 +57,14 @@ Today only — total spent, burn rate, top active key.
 
 ![Today screen](docs/screenshots/screen-today.jpg)
 
+### Plan
+
+Real-time utilization of your Claude subscription's 5-hour rolling
+window (and weekly cap, when applicable). Reads via the Claude Code
+OAuth token; works for any active subscription tier.
+
+![Plan screen](docs/screenshots/screen-plan.jpg)
+
 ### Status
 
 BLE state, daemon health, firmware version, uptime, billing period.
