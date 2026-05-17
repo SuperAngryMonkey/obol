@@ -81,7 +81,8 @@ void setup() {
   ui_init();
   ui_show_screen(SCREEN_TOTAL);
 
-  HidKeyboard::begin("obol");
+  NimBLEDevice::init("obol");
+  NimBLEDevice::setMTU(517);
   ObolService::begin();
   NimBLEDevice::startAdvertising();
   Serial.println("[boot] BLE advertising");
@@ -94,9 +95,9 @@ void setup() {
 void loop() {
   M5.update();
 
-  if (M5.BtnA.wasPressed()) HidKeyboard::sendChord(HID_CHORD_SPACE);
-  if (M5.BtnB.wasPressed()) HidKeyboard::sendChord(HID_CHORD_SHIFT_TAB);
-  if (M5.BtnC.wasPressed()) HidKeyboard::sendChord(HID_CHORD_CMD_ESC);
+  // if (M5.BtnA.wasPressed()) HidKeyboard::sendChord(HID_CHORD_SPACE);
+  // if (M5.BtnB.wasPressed()) HidKeyboard::sendChord(HID_CHORD_SHIFT_TAB);
+  // if (M5.BtnC.wasPressed()) HidKeyboard::sendChord(HID_CHORD_CMD_ESC);
 
   handle_touch();
 

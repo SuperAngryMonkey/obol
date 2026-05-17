@@ -2,7 +2,7 @@
 #pragma once
 
 // ---- Identity ----
-#define OBOL_FW_VERSION  "1.2.0"
+#define OBOL_FW_VERSION  "1.2.2"
 #define OBOL_HW          "core2-for-aws"
 
 // ---- Hardware pins (Core2 for AWS specific) ----

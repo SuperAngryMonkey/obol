@@ -2,7 +2,29 @@
 
 All notable changes. Format follows Keep a Changelog.
 
+## [1.2.2] — 2026-05-16
+
+### Fixed
+- **BLE write throttling.** Removing the HID composite peripheral
+  (`HidKeyboard::begin`) from firmware setup resolves a months-long
+  intermittent issue where the device received exactly ONE write
+  per connection, then went silent until the daemon timed out and
+  reconnected ~75 seconds later. Root cause: macOS prioritized the
+  HID keyboard side of the composite peripheral over our custom GATT
+  service, starving writes after the initial handshake. Symptoms:
+  daemon log showed connect/disconnect every ~75s, firmware monitor
+  showed `mtu update event` then nothing, device displayed stale
+  data. After fix: writes flow every 2 seconds with zero drops.
+
+### Changed
+- The three cap-touch buttons on the device no longer send keystrokes
+  to the host. The buttons remain physically functional but their
+  HID handlers are commented out. A future release may re-introduce
+  HID behind a config flag for users who want it AND don't mind the
+  BLE pairing complexity.
+
 ## [1.2.0] — 2026-05-14
+
 
 ### Added
 - **`obold setup`** — interactive onboarding wizard. New users (or new
