@@ -22,7 +22,6 @@ static Screen last_drawn = (Screen)-1;
 static uint32_t last_refresh = 0;
 
 static void draw_total();
-static void draw_per_key();
 static void draw_today();
 static void draw_max_sub();
 static void draw_status();
@@ -55,7 +54,6 @@ void ui_render() {
 
   switch (current) {
     case SCREEN_TOTAL:    draw_total();    break;
-    case SCREEN_PER_KEY:  draw_per_key();  break;
     case SCREEN_TODAY:    draw_today();    break;
     case SCREEN_MAX_SUB:  draw_max_sub();  break;
     case SCREEN_STATUS:   draw_status();   break;
@@ -170,72 +168,6 @@ static void draw_total() {
   label_value(16, 192, "KEYS", buf, COLOR_INK);
 }
 
-// =====================================================================
-// Screen 2 — Per-Key list
-// =====================================================================
-static void draw_per_key() {
-  M5.Display.setTextColor(COLOR_ACCENT, COLOR_BG);
-  M5.Display.setTextSize(2);
-  M5.Display.setCursor(16, 10);
-  M5.Display.print("PER KEY");
-
-  M5.Display.setTextColor(COLOR_INK_DIM, COLOR_BG);
-  M5.Display.setTextSize(1);
-  M5.Display.setCursor(170, 16);
-  M5.Display.print("MONTH TO DATE");
-
-  if (!g_state.api.valid || g_state.api.n_keys == 0) {
-    M5.Display.setTextColor(COLOR_INK_DIM, COLOR_BG);
-    M5.Display.setTextSize(1);
-    M5.Display.setCursor(16, 60);
-    M5.Display.print("no key data yet");
-    return;
-  }
-
-  // Header row
-  M5.Display.setTextColor(COLOR_INK_DIM, COLOR_BG);
-  M5.Display.setTextSize(1);
-  M5.Display.setCursor(16, 42);
-  M5.Display.print("KEY");
-  M5.Display.setCursor(180, 42);
-  M5.Display.print("MTD");
-  M5.Display.setCursor(240, 42);
-  M5.Display.print("TODAY");
-  M5.Display.drawFastHLine(16, 54, 288, COLOR_INK_DIM);
-
-  // Rows — up to 6 visible (each row 24px tall)
-  uint8_t n = g_state.api.n_keys;
-  if (n > 6) n = 6;
-  char buf[32];
-  for (uint8_t i = 0; i < n; i++) {
-    int y = 62 + i * 24;
-    M5.Display.setTextColor(COLOR_INK, COLOR_BG);
-    M5.Display.setTextSize(1);
-
-    // Name (or id suffix if name is empty)
-    const char *label = g_state.api.keys[i].name[0] ?
-                          g_state.api.keys[i].name :
-                          g_state.api.keys[i].id_suffix;
-    M5.Display.setCursor(16, y);
-    M5.Display.print(label);
-
-    snprintf(buf, sizeof(buf), "$%.2f",
-             g_state.api.keys[i].mtd_cost_usd);
-    M5.Display.setCursor(180, y);
-    M5.Display.print(buf);
-
-    snprintf(buf, sizeof(buf), "$%.2f",
-             g_state.api.keys[i].today_cost_usd);
-    // Today column gets accent if non-zero
-    if (g_state.api.keys[i].today_cost_usd > 0.001f) {
-      M5.Display.setTextColor(COLOR_ACCENT, COLOR_BG);
-    } else {
-      M5.Display.setTextColor(COLOR_INK_DIM, COLOR_BG);
-    }
-    M5.Display.setCursor(240, y);
-    M5.Display.print(buf);
-  }
-}
 
 // =====================================================================
 // Screen 3 — Today
@@ -264,27 +196,6 @@ static void draw_today() {
   snprintf(buf, sizeof(buf), "$%.3f / hour", g_state.api.burn_per_hour_usd);
   label_value(16, 110, "BURN", buf, COLOR_INK);
 
-  // Top active key today
-  const char *top_label = "none";
-  float top_today = 0.0f;
-  for (uint8_t i = 0; i < g_state.api.n_keys; i++) {
-    if (g_state.api.keys[i].today_cost_usd > top_today) {
-      top_today = g_state.api.keys[i].today_cost_usd;
-      top_label = g_state.api.keys[i].name[0]
-                    ? g_state.api.keys[i].name
-                    : g_state.api.keys[i].id_suffix;
-    }
-  }
-  snprintf(buf, sizeof(buf), "%s ($%.2f)", top_label, top_today);
-  label_value(16, 130, "TOP", buf, COLOR_INK);
-
-  // Active keys today (any with non-zero today_cost)
-  uint8_t active = 0;
-  for (uint8_t i = 0; i < g_state.api.n_keys; i++) {
-    if (g_state.api.keys[i].today_cost_usd > 0.001f) active++;
-  }
-  snprintf(buf, sizeof(buf), "%u of %u", active, g_state.api.n_keys);
-  label_value(16, 150, "ACTIVE", buf, COLOR_INK);
 }
 
 // =====================================================================

@@ -2,7 +2,7 @@
 #pragma once
 
 // ---- Identity ----
-#define OBOL_FW_VERSION  "1.2.2"
+#define OBOL_FW_VERSION  "1.2.3"
 #define OBOL_HW          "core2-for-aws"
 
 // ---- Hardware pins (Core2 for AWS specific) ----
@@ -28,11 +28,10 @@ enum HidChord {
 // ---- UI ----
 #define SCREEN_W                320
 #define SCREEN_H                240
-#define SCREEN_COUNT            5
+#define SCREEN_COUNT            4
 
 enum Screen {
   SCREEN_TOTAL = 0,
-  SCREEN_PER_KEY,
   SCREEN_TODAY,
   SCREEN_MAX_SUB,
   SCREEN_STATUS,

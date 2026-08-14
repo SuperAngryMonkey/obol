@@ -1,6 +1,6 @@
 [project]
 name = "obol"
-version = "1.2.2"
+version = "1.2.3"
 description = "Desk meter daemon — feeds Claude Code usage to a BLE-paired Core2 for AWS"
 readme = "../README.md"
 requires-python = ">=3.11"

@@ -83,6 +83,8 @@ void setup() {
 
   NimBLEDevice::init("obol");
   NimBLEDevice::setMTU(517);
+  NimBLEDevice::setSecurityAuth(false, false, false);
+  NimBLEDevice::setSecurityIOCap(0x03);
   ObolService::begin();
   NimBLEDevice::startAdvertising();
   Serial.println("[boot] BLE advertising");

@@ -83,8 +83,14 @@ class ObolBleClient:
             return False
         try:
             payload = self._encode_usage(cost, max_snap)
-            await self._client.write_gatt_char(CHAR_USAGE, payload,
-                                               response=False)
+            log.info("writing %d bytes to CHAR_USAGE", len(payload))
+            try:
+                await self._client.write_gatt_char(CHAR_USAGE, payload,
+                                                   response=False)
+                log.info("write completed")
+            except Exception as e:
+                log.warning("write failed: %s", e)
+                raise
             return True
         except Exception as e:
             log.warning("usage write failed: %s", e)
@@ -114,22 +120,12 @@ class ObolBleClient:
         # daemon still works (just ignores 'max').
         #
         # Payload size budget: under 512 bytes to fit in one ATT write with
-        # MTU=517. We've trimmed redundant fields the device computes itself.
+        # MTU=517. v1.2.3 dropped the keys[] array entirely (5+ keys put us
+        # over the MTU). Per Key screen removed from device.
         import time
         payload = {"v": 3, "ts": int(time.time())}
 
         if cost is not None:
-            # Device only needs: name, mtd, today. id_suffix is shown as
-            # fallback when name is empty — but we already merge names
-            # daemon-side, so id is rarely used. Drop it.
-            keys_payload = [
-                {
-                    "name": k.name[:15] or f"...{k.id_suffix[-4:]}",
-                    "mtd": round(k.mtd_cost_usd, 4),
-                    "today": round(k.today_cost_usd, 4),
-                }
-                for k in cost.keys[:MAX_KEYS_ON_DEVICE]
-            ]
             payload["api"] = {
                 "mtd_total_usd": round(cost.mtd_total_usd, 4),
                 "today_total_usd": round(cost.today_total_usd, 4),
@@ -141,7 +137,6 @@ class ObolBleClient:
                 # billing_period_* dropped — device can compute month/year
                 # from ts if it needs them; status screen showed them but
                 # they ate 22 bytes for marginal value.
-                "keys": keys_payload,
             }
             payload["ts"] = cost.ts
 

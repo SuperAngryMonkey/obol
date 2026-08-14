@@ -2,6 +2,28 @@
 
 All notable changes. Format follows Keep a Changelog.
 
+## [1.2.3] — 2026-06-05
+
+### Fixed
+- **Payload size exceeded MTU when 5+ API keys present.** The per-key
+  array pushed the CBOR payload from 482 bytes (4 keys) to 522 bytes
+  (5 keys), one byte over the practical ATT MTU. Writes succeeded at
+  the bleak level but were silently truncated on the device, causing
+  the screens to show "DAEMON STALE" indefinitely.
+
+### Changed
+- **Removed Per Key screen.** Device now has 4 screens (TOTAL / TODAY
+  / PLAN / STATUS) instead of 5. The per-key breakdown is still
+  visible in the daemon logs and at console.anthropic.com — it just
+  no longer renders on the device. This gives the payload plenty of
+  headroom (~250 bytes vs. previous 522) and prevents future MTU
+  issues as your key count grows.
+- **NimBLE security set to no-auth.** `setSecurityAuth(false,false,false)`
+  + `setSecurityIOCap(NO_INPUT_OUTPUT)` prevents macOS from trying to
+  encrypt the link based on stale HID-era bonds. Applied during the
+  May 18 patching session; this is the first public release that
+  includes it.
+
 ## [1.2.2] — 2026-05-16
 
 ### Fixed

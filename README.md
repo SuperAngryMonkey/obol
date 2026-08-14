@@ -44,13 +44,6 @@ today, burn rate, projection, key count.
 
 ![Total screen](docs/screenshots/screen-total.jpg)
 
-### Per Key
-
-Every API key in your org, ranked by spend, with month-to-date and
-today columns.
-
-![Per-key screen](docs/screenshots/screen-perkey.jpg)
-
 ### Today
 
 Today only — total spent, burn rate, top active key.
