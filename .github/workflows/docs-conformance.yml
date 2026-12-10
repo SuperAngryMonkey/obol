@@ -1,0 +1,49 @@
+# Fleet doc standard check (source: ~/Projects/.shared/ci/docs-conformance.yml).
+# Same rules as ~/Projects/.shared/scripts/audit_repos.sh, self-contained for CI.
+# A doc counts as present if it exists in its standard place or the alternate
+# place, if the repo's .gitignore deliberately keeps it local, or if it is
+# listed in .conformance-skip (one doc name per line, # comments allowed).
+name: docs-conformance
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  docs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check fleet doc standard
+        shell: bash
+        run: |
+          set -uo pipefail
+          missing=""
+          skipped() {
+            [ -f .conformance-skip ] && sed -e 's/#.*//' -e 's/[[:space:]]//g' .conformance-skip | grep -qx "$1"
+          }
+          check() {  # name preferred alternate
+            local d="$1" pref="$2" alt="${3:-}"
+            skipped "$d" && return 0
+            [ -f "$pref" ] && return 0
+            if [ -n "$alt" ] && [ -f "$alt" ]; then echo "::notice::$d is at $alt (standard place: $pref)"; return 0; fi
+            git check-ignore -q "$pref" && { echo "::notice::$pref is gitignored (kept local on purpose)"; return 0; }
+            missing="$missing $pref"
+          }
+          check README.md README.md
+          check HANDOFF.md HANDOFF.md docs/HANDOFF.md
+          check CLAUDE.md CLAUDE.md
+          check DESIGN.md docs/DESIGN.md DESIGN.md
+          check OPERATIONS.md docs/OPERATIONS.md OPERATIONS.md
+          check SECURITY.md docs/SECURITY.md SECURITY.md
+          check CHANGELOG.md docs/CHANGELOG.md CHANGELOG.md
+          if [ -n "$missing" ]; then
+            echo "::error::Missing fleet docs:$missing"
+            exit 1
+          fi
+          echo "All fleet docs present."
