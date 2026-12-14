@@ -8,7 +8,7 @@
 
   <key>ProgramArguments</key>
   <array>
-    <string>/Users/jamessmith/Projects/obol/daemon/.venv/bin/obold</string>
+    <string>/Users/YOUR_USERNAME/Projects/obol/daemon/.venv/bin/obold</string>
   </array>
 
   <!-- No CYRANO_KEY needed; admin key comes from Keychain.
@@ -16,7 +16,7 @@
   <key>EnvironmentVariables</key>
   <dict>
     <key>PATH</key>
-    <string>/Users/jamessmith/.npm-global/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin</string>
+    <string>/Users/YOUR_USERNAME/.npm-global/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin</string>
   </dict>
 
   <key>RunAtLoad</key>
@@ -26,9 +26,9 @@
   <true/>
 
   <key>StandardOutPath</key>
-  <string>/Users/jamessmith/Library/Logs/obol-daemon.log</string>
+  <string>/Users/YOUR_USERNAME/Library/Logs/obol-daemon.log</string>
   <key>StandardErrorPath</key>
-  <string>/Users/jamessmith/Library/Logs/obol-daemon.log</string>
+  <string>/Users/YOUR_USERNAME/Library/Logs/obol-daemon.log</string>
 
   <key>ThrottleInterval</key>
   <integer>10</integer>

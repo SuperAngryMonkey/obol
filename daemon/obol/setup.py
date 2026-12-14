@@ -289,12 +289,13 @@ def step_launchd(daemon_dir: Path) -> bool:
     print()
     if not ask("Install launchd plist for auto-start?", default="n"):
         info("Skipped. You can install later with:")
-        info(f"  cp {plist_src} {plist_dst}")
+        info(f"  sed \"s#/Users/YOUR_USERNAME#$HOME#g\" {plist_src} > {plist_dst}")
         info(f"  launchctl load {plist_dst}")
         return True
 
     plist_dst.parent.mkdir(parents=True, exist_ok=True)
-    shutil.copy(plist_src, plist_dst)
+    # The repo copy is a template: fill in this user's home directory.
+    plist_dst.write_text(plist_src.read_text().replace("/Users/YOUR_USERNAME", str(Path.home())))
     r1 = subprocess.run(["launchctl", "load", str(plist_dst)],
                          capture_output=True, text=True)
     if r1.returncode != 0:

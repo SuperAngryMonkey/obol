@@ -23,6 +23,7 @@ uses, so the CLI keeps working alongside the daemon.
 from __future__ import annotations
 
 import asyncio
+import getpass
 import json
 import logging
 import subprocess
@@ -109,7 +110,7 @@ class TokenStore:
         r = subprocess.run(
             ["security", "add-generic-password",
              "-s", self.service,
-             "-a", "jamessmith",   # account; obol just uses fixed string here
+             "-a", getpass.getuser(),   # keychain account = current macOS user
              "-w", json.dumps(blob, separators=(",", ":")),
              "-U"],
             capture_output=True, text=True, timeout=5,

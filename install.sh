@@ -134,7 +134,7 @@ else
   cat <<EOF
 
   To install now:
-    ${BOLD}cp $PLIST_SRC $PLIST_DST${RESET}
+    ${BOLD}sed "s#/Users/YOUR_USERNAME#\$HOME#g" $PLIST_SRC > $PLIST_DST${RESET}
     ${BOLD}launchctl load $PLIST_DST${RESET}
     ${BOLD}launchctl start com.obol.daemon${RESET}
 
